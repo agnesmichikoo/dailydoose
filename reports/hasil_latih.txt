@@ -1,0 +1,66 @@
+=== SUPERVISED: Decision Tree (GroupKFold 5, per orang) ===
+Jumlah baris: 10257, jumlah orang: 274
+Proporsi melamun: 0.315
+Tebakan mayoritas  -> Macro F1 0.407
+Decision Tree      -> Macro F1 0.633
+Confusion matrix (baris = kenyataan, kolom = tebakan; 0 tidak, 1 melamun):
+[[4330 2696]
+ [ 924 2307]]
+Aturan pohon (bisa dibaca manusia):
+|--- Seberapa fokus kamu sekarang <= 5.50
+|   |--- Seberapa fokus kamu sekarang <= 3.50
+|   |   |--- Saya merasa cemas <= 1.50
+|   |   |   |--- Saya merasa lelah <= 1.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- Saya merasa lelah >  1.50
+|   |   |   |   |--- class: 1
+|   |   |--- Saya merasa cemas >  1.50
+|   |   |   |--- Seberapa fokus kamu sekarang <= 1.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- Seberapa fokus kamu sekarang >  1.50
+|   |   |   |   |--- class: 1
+|   |--- Seberapa fokus kamu sekarang >  3.50
+|   |   |--- Saya merasa cemas <= 2.50
+|   |   |   |--- Pikiran terasa jelas <= 4.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- Pikiran terasa jelas >  4.50
+|   |   |   |   |--- class: 0
+|   |   |--- Saya merasa cemas >  2.50
+|   |   |   |--- Seberapa fokus kamu sekarang <= 4.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- Seberapa fokus kamu sekarang >  4.50
+|   |   |   |   |--- class: 1
+|--- Seberapa fokus kamu sekarang >  5.50
+|   |--- Seberapa fokus kamu sekarang <= 6.50
+|   |   |--- Pikiran terasa jelas <= 4.50
+|   |   |   |--- Saya merasa lelah <= 4.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- Saya merasa lelah >  4.50
+|   |   |   |   |--- class: 1
+|   |   |--- Pikiran terasa jelas >  4.50
+|   |   |   |--- Saya merasa cemas <= 3.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- Saya merasa cemas >  3.50
+|   |   |   |   |--- class: 0
+|   |--- Seberapa fokus kamu sekarang >  6.50
+|   |   |--- Saya merasa cemas <= 3.50
+|   |   |   |--- Saya merasa lelah <= 5.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- Saya merasa lelah >  5.50
+|   |   |   |   |--- class: 0
+|   |   |--- Saya merasa cemas >  3.50
+|   |   |   |--- Pikiran terasa jelas <= 2.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- Pikiran terasa jelas >  2.50
+|   |   |   |   |--- class: 0
+
+
+=== UNSUPERVISED: K-Means pada rata-rata per orang ===
+Jumlah orang: 274
+k=2: silhouette 0.236
+k=3: silhouette 0.208
+k=4: silhouette 0.182
+k=5: silhouette 0.173
+Model dipakai: k=2 (silhouette tertinggi)
+Kelompok 0 (135 orang): lebih tinggi pada ['Saya merasa bahagia', 'Pikiran terasa jelas'], lebih rendah pada ['Saya merasa lelah', 'Saya merasa cemas']
+Kelompok 1 (139 orang): lebih tinggi pada ['Saya merasa cemas', 'Saya merasa lelah'], lebih rendah pada ['Pikiran terasa jelas', 'Saya merasa bahagia']
